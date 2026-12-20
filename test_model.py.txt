@@ -1,6 +1,6 @@
 import joblib
 
-# Saved model and vectorizer 
+# Load the saved model and vectorizer
 model = joblib.load('phishing_model_real.pkl')
 vectorizer = joblib.load('vectorizer_real.pkl')
 
@@ -13,7 +13,7 @@ def check_email(text):
     print(f"\nEmail: {text[:80]}...")
     print(f"Prediction: {result} (confidence: {confidence:.1f}%)")
 
-# Test on new emails 
+# Test the model on new, unseen emails
 check_email("Congratulations! You won a lottery of $5000. Click here to claim your prize now!")
 check_email("Hi John, please review the attached quarterly report before our meeting tomorrow.")
 check_email("URGENT: Your bank account has been locked. Verify your identity immediately at this link.")
